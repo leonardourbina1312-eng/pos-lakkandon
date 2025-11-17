@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Artesanal - Verde Naranja</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h3>POS Artesanal</h3>
+        </div>
+        <ul>
+            <li><a href="#" class="nav-link active" data-section="pos"><i class="fa-solid fa-cash-register"></i> Punto de Venta</a></li>
+            <li><a href="#" class="nav-link" data-section="inventario"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a></li>
+            <li><a href="#" class="nav-link" data-section="clientes"><i class="fa-solid fa-users"></i> Clientes</a></li>
+            <li><a href="#" class="nav-link" data-section="reportes"><i class="fa-solid fa-chart-line"></i> Reportes</a></li>
+            <li><a href="#" class="nav-link" data-section="fidelidad"><i class="fa-solid fa-stamp"></i> Escáner Fidelidad</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+
+        <section id="pos" class="app-section active-section">
+            <div class="pos-container">
+                <div class="pos-products">
+                    <h2><i class="fa-solid fa-store"></i> Productos</h2>
+                    <div class="product-filters">
+                        <input type="text" id="search-product" placeholder="Buscar producto...">
+                        <div class="category-buttons">
+                            <button class="cat-btn active" data-category="Todos">Todos</button>
+                            <button class="cat-btn" data-category="Bebidas">Bebidas</button>
+                            <button class="cat-btn" data-category="Quesos">Quesos</button>
+                            <button class="cat-btn" data-category="Sazonadores">Sazonadores</button>
+                            <button class="cat-btn" data-category="Pox">Pox</button>
+                            <button class="cat-btn" data-category="Alimentos">Alimentos</button>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="product-grid">
+                        </div>
+                </div>
+                
+                <div class="pos-cart">
+                    <h2><i class="fa-solid fa-cart-shopping"></i> Carrito</h2>
+                    <div id="cart-items" class="cart-items-list">
+                        </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>IVA (16%):</span>
+                            <span id="cart-tax">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-success" id="btn-checkout" disabled><i class="fa-solid fa-check"></i> Cobrar</button>
+                        <button class="btn btn-danger" id="btn-cancel-sale" disabled><i class="fa-solid fa-times"></i> Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventario" class="app-section">
+            <h2><i class="fa-solid fa-boxes-stacked"></i> Gestión de Inventario</h2>
+            <div class="inventory-form-container card">
+                <h3>Agregar / Editar Producto</h3>
+                <form id="form-inventario">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group">
+                        <label for="product-name">Nombre:</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Categoría:</label>
+                        <select id="product-category" required>
+                            <option value="Bebidas">Bebidas</option>
+                            <option value="Quesos">Quesos</option>
+                            <option value="Sazonadores">Sazonadores</option>
+                            <option value="Pox">Pox</option>
+                            <option value="Alimentos">Alimentos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Precio:</label>
+                        <input type="number" id="product-price" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">Stock (inventario):</label>
+                        <input type="number" id="product-stock" step="1" min="0" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Guardar Producto</button>
+                        <button type="button" id="btn-clear-form" class="btn btn-secondary"><i class="fa-solid fa-eraser"></i> Limpiar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="inventory-table-container card">
+                <h3>Inventario Actual</h3>
+                <input type="text" id="search-inventory" placeholder="Buscar en inventario..." style="margin-bottom: 15px; width: 100%;">
+                <table id="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="clientes" class="app-section">
+            <h2><i class="fa-solid fa-users"></i> Gestión de Clientes</h2>
+            <div class="card">
+                <h3>Lista de Clientes</h3>
+                <table id="clients-table">
+                    <thead>
+                        <tr>
+                            <th>ID Cliente</th>
+                            <th>Nombre</th>
+                            <th>Teléfono (WhatsApp)</th>
+                            <th>Tarjeta Fidelidad ID</th>
+                            <th>Sellos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="reportes" class="app-section">
+            <h2><i class="fa-solid fa-chart-line"></i> Reportes y Exportación</h2>
+            <div class="card report-buttons">
+                <h3>Exportar Datos (CSV)</h3>
+                <button class="btn btn-primary" id="export-ventas-dia"><i class="fa-solid fa-file-csv"></i> Exportar Ventas del Día</button>
+                <button class="btn btn-primary" id="export-ventas-todas"><i class="fa-solid fa-file-csv"></i> Exportar Todas las Ventas</button>
+                <button class="btn btn-primary" id="export-productos-top"><i class="fa-solid fa-file-csv"></i> Exportar Productos Más Vendidos</button>
+                <button class="btn btn-primary" id="export-inventario"><i class="fa-solid fa-file-csv"></i> Exportar Inventario</button>
+                <button class="btn btn-primary" id="export-clientes"><i class="fa-solid fa-file-csv"></i> Exportar Lista de Clientes</button>
+                <button class="btn btn-primary" id="export-whatsapp"><i class="fa-solid fa-file-csv"></i> Exportar Números de WhatsApp</button>
+                <button class="btn btn-primary" id="export-fidelidad"><i class="fa-solid fa-file-csv"></i> Exportar Tarjetas de Fidelidad</button>
+            </div>
+        </section>
+
+        <section id="fidelidad" class="app-section">
+            <h2><i class="fa-solid fa-stamp"></i> Escáner de Tarjeta de Fidelidad</h2>
+            <div class="card fidelity-scanner">
+                <h3>Agregar Sello</h3>
+                <p>Ingresa el ID de la tarjeta de fidelidad del cliente para añadir un sello.</p>
+                <input type="text" id="fidelity-scan-input" placeholder="ID Tarjeta: LC-17...">
+                <button class="btn btn-success" id="btn-add-stamp"><i class="fa-solid fa-plus"></i> Agregar Sello</button>
+                <div id="fidelity-scan-result" class="scan-result"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Completar Venta</h2>
+            <div class="modal-total">
+                <span>Total a Pagar:</span>
+                <strong id="modal-total-amount">$0.00</strong>
+            </div>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="customer-name">Nombre Cliente:</label>
+                    <input type="text" id="customer-name" placeholder="Nombre (para fidelidad)" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Teléfono (WhatsApp):</label>
+                    <input type="tel" id="customer-phone" placeholder="10 dígitos (para resumen y fidelidad)" required pattern="[0-9]{10}">
+                </div>
+                <div class="form-group">
+                    <label>Método de Pago:</label>
+                    <div class="payment-options">
+                        <input type="radio" id="pay-cash" name="payment-method" value="efectivo" checked required>
+                        <label for="pay-cash" class="payment-label"><i class="fa-solid fa-money-bill-wave"></i> Efectivo</label>
+                        <input type="radio" id="pay-card" name="payment-method" value="tarjeta">
+                        <label for="pay-card" class="payment-label"><i class="fa-solid fa-credit-card"></i> Tarjeta</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success btn-block"><i class="fa-solid fa-check-circle"></i> Confirmar Pago</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
